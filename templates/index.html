@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Recommendation System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-2xl">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Product Recommendation System</h1>
+        
+        <form action="/" method="post" class="space-y-4">
+            <div class="flex flex-col">
+                <label for="username" class="text-gray-700 font-medium mb-2">Enter Username:</label>
+                <input type="text" id="username" name="username" class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-200" required>
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition duration-200 shadow-md">
+                Get Recommendations
+            </button>
+        </form>
+
+        {% if error %}
+        <div class="mt-6 p-4 bg-red-100 text-red-700 rounded-lg border border-red-200">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if recommendations %}
+        <div class="mt-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Top 5 Products for {{ username }}</h2>
+            <div class="space-y-4">
+                {% for product, percentage in recommendations %}
+                <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                    <p class="text-gray-900 font-medium">{{ product }}</p>
+                    <span class="text-sm font-semibold text-green-600 bg-green-100 px-3 py-1 rounded-full">{{ "%.2f" | format(percentage) }}% Positive Reviews</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
